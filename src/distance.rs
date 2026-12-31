@@ -2,7 +2,7 @@ use crate::error;
 
 pub struct ConsineSimilarity;
 impl ConsineSimilarity{
-    fn calculate(&mut self, A: &[f64], B: &[f64]) -> Result<f64, error::EngineError>{
+    pub fn calculate(A: &[f64], B: &[f64]) -> Result<f64, error::EngineError>{
         let dot_product: f64 = DotProduct::calculate(A, B)?;
         let mut result: f64 = 1.0;
         result *= dot_product;
@@ -20,7 +20,7 @@ impl ConsineSimilarity{
 pub struct DotProduct;
 impl DotProduct
 {
-    fn calculate(v1: &[f64], v2: &[f64]) -> Result<f64, error::EngineError>{
+    pub fn calculate(v1: &[f64], v2: &[f64]) -> Result<f64, error::EngineError>{
         if v1.len() != v2.len() {
             return Err(error::EngineError::DimensionMismatch(v1.len(), v2.len()));
         }
@@ -34,7 +34,7 @@ impl DotProduct
 
 pub struct L2_Distance;
 impl L2_Distance{
-    fn calculate(A: &mut [f64], B: &mut [f64]) -> Result<f64, error::EngineError>{
+    pub fn calculate(A: &[f64], B: &[f64]) -> Result<f64, error::EngineError>{
         if A.len() != B.len() {
             return Err(error::EngineError::DimensionMismatch(A.len(), B.len()));
         }
@@ -48,7 +48,7 @@ impl L2_Distance{
 
 pub struct HammingDistance;
 impl HammingDistance{
-    fn calculate(A: &mut [f64], B: &mut [f64]) -> Result<usize, error::EngineError>{
+    pub fn calculate(A: &[f64], B: &[f64]) -> Result<usize, error::EngineError>{
         if A.len() != B.len() {
             return Err(error::EngineError::DimensionMismatch(A.len(), B.len()));
         }
