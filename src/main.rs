@@ -1,3 +1,5 @@
-fn main() {
+mod error;
+
+fn main(){
     todo!();
 }

@@ -11,10 +11,10 @@ enum EngineError{
 impl fmt::Display for EngineError{
     fn fmt(&self, F: &mut fmt::Formatter) -> fmt::Result{
         match self{
-            Self::Io => write!(""),
-            Self::DimensionMismatch(dim) => write!("{dim}"),
-            Self::InvalidId => write!(""),
-            Self::CorruptWal => write!("")
+            Self::Io => write!(F, ""),
+            Self::DimensionMismatch(dim) => write!(F, "{dim}"),
+            Self::InvalidId => write!(F, ""),
+            Self::CorruptWal => write!(F, "")
         }
     }
 }
